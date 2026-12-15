@@ -1,0 +1,16 @@
+{
+  "info": {"name":"TaskPilot AI","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:5000/api"},{"key":"token","value":""}],
+  "item":[
+    {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/health"}},
+    {"name":"Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Mayuri\",\"email\":\"mayuri@example.com\",\"password\":\"Strong123\"}"},"url":"{{baseUrl}}/auth/register"}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"mayuri@example.com\",\"password\":\"Strong123\"}"},"url":"{{baseUrl}}/auth/login"}},
+    {"name":"Create Task","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"title\":\"Complete project\",\"description\":\"Finish implementation\",\"priority\":\"high\",\"status\":\"todo\",\"category\":\"work\",\"dueDate\":\"2026-12-20\",\"subtasks\":[{\"title\":\"Review code\",\"completed\":false}]}"},"url":"{{baseUrl}}/tasks"}},
+    {"name":"List Tasks","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"{{baseUrl}}/tasks?search=&priority=&status=&category=&sort=-createdAt&page=1&limit=10","host":["{{baseUrl}}"],"path":["tasks"],"query":[{"key":"search","value":""},{"key":"priority","value":""},{"key":"status","value":""},{"key":"category","value":""},{"key":"sort","value":"-createdAt"},{"key":"page","value":"1"},{"key":"limit","value":"10"}]}}},
+    {"name":"Dashboard Stats","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/dashboard/stats"}},
+    {"name":"Dashboard Activity","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/dashboard/activity"}},
+    {"name":"Generate Description","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"title\":\"Prepare React interview\"}"},"url":"{{baseUrl}}/ai/generate-description"}},
+    {"name":"Breakdown Task","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"title\":\"Build dashboard\"}"},"url":"{{baseUrl}}/ai/breakdown-task"}},
+    {"name":"AI History","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/ai/history"}}
+  ]
+}

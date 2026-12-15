@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { protect } from '../middleware/auth.js';
+import { createTask,listTasks,getTask,updateTask,deleteTask,updateStatus,updateSubtask } from '../controllers/taskController.js';
+const router=Router();
+router.use(protect);
+router.route('/').post(createTask).get(listTasks);
+router.route('/:id').get(getTask).patch(updateTask).delete(deleteTask);
+router.patch('/:id/status',updateStatus);
+router.patch('/:id/subtasks/:subtaskId',updateSubtask);
+export default router;

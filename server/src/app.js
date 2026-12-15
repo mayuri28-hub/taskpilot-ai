@@ -1,0 +1,25 @@
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import rateLimit from 'express-rate-limit';
+import authRoutes from './routes/authRoutes.js';
+import taskRoutes from './routes/taskRoutes.js';
+import dashboardRoutes from './routes/dashboardRoutes.js';
+import aiRoutes from './routes/aiRoutes.js';
+import { notFound,errorHandler } from './middleware/errors.js';
+
+const app=express();
+app.use(helmet());
+app.use(cors({origin:(process.env.CLIENT_URL||'http://localhost:5173').split(','),credentials:true}));
+app.use(express.json({limit:'100kb'}));
+if(process.env.NODE_ENV!=='test') app.use(morgan('dev'));
+app.use('/api/auth',rateLimit({windowMs:15*60*1000,max:30,standardHeaders:true,legacyHeaders:false}),authRoutes);
+app.use('/api/tasks',taskRoutes);
+app.use('/api/dashboard',dashboardRoutes);
+app.use('/api/ai',aiRoutes);
+app.get('/api/health',(req,res)=>res.json({success:true,message:'TaskPilot API is healthy',data:{status:'ok',timestamp:new Date().toISOString()}}));
+app.use(notFound);
+app.use(errorHandler);
+export default app;
