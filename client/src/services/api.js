@@ -8,8 +8,13 @@ api.interceptors.request.use(config=>{
 });
 api.interceptors.response.use(r=>r,error=>{
   if(error.response?.status===401){
-    sessionStorage.removeItem('taskpilot_token');
-    sessionStorage.removeItem('taskpilot_user');
+    const requestToken=error.config?.headers?.Authorization||error.config?.headers?.authorization;
+    const currentToken=sessionStorage.getItem('taskpilot_token');
+    if(requestToken&&requestToken===`Bearer ${currentToken}`){
+      sessionStorage.removeItem('taskpilot_token');
+      sessionStorage.removeItem('taskpilot_user');
+      window.dispatchEvent(new Event('taskpilot:session-expired'));
+    }
   }
   return Promise.reject(error);
 });

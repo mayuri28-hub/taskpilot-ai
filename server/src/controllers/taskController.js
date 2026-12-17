@@ -44,7 +44,7 @@ export const updateTask = asyncHandler(async (req,res) => {
   if (unexpected) throw new AppError(`Unexpected field: ${unexpected}`,400);
   if (req.body.status === 'completed') req.body.completedAt = new Date();
   if (req.body.status && req.body.status !== 'completed') req.body.completedAt = null;
-  const task = await Task.findOneAndUpdate({ _id:req.params.id,userId:req.user._id },{$set:req.body},{new:true,runValidators:true});
+  const task = await Task.findOneAndUpdate({ _id:req.params.id,userId:req.user._id },{$set:req.body},{returnDocument:'after',runValidators:true});
   if (!task) throw new AppError('Task not found',404);
   res.json({ success:true, message:'Task updated', data:task });
 });
@@ -58,7 +58,7 @@ export const updateStatus = asyncHandler(async (req,res) => {
   if (!mongoose.isValidObjectId(req.params.id)) throw new AppError('Invalid task ID',400);
   const status = req.body.status;
   if (!['todo','in-progress','completed'].includes(status)) throw new AppError('Invalid status',400);
-  const task = await Task.findOneAndUpdate({ _id:req.params.id,userId:req.user._id },{$set:{status,completedAt:status==='completed'?new Date():null}},{new:true,runValidators:true});
+  const task = await Task.findOneAndUpdate({ _id:req.params.id,userId:req.user._id },{$set:{status,completedAt:status==='completed'?new Date():null}},{returnDocument:'after',runValidators:true});
   if (!task) throw new AppError('Task not found',404);
   res.json({ success:true, message:'Status updated', data:task });
 });

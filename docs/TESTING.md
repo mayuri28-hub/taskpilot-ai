@@ -1,17 +1,30 @@
 # Testing
-Backend integration tests use Jest, Supertest and `mongodb-memory-server`. They cover health, registration, duplicate email, password secrecy, JWT protection, CRUD, filtering, status, subtasks, cross-user isolation, dashboard calculations and mock AI.
 
-Frontend production build is verified with Vite. Browser/manual responsive checks remain available for the running application.
+## Backend
 
-## Run
+The Jest/Supertest suite runs against an ephemeral `mongodb-memory-server` database named `taskpilot_test`. It does not connect to MongoDB Atlas and clears only its in-memory collections. Coverage includes health and CORS, registration and login, valid/expired/missing JWTs, task CRUD, search/filter/sort, subtask updates, per-user isolation, dashboard statistics, Mock AI responses, suggestion history and saving generated subtasks.
+
+Run it with:
+
 ```bash
 npm test
+```
+
+## Frontend
+
+Run lint and the production build with:
+
+```bash
+npm --prefix client run lint -- --deny-warnings
 npm run build
 ```
 
-## Actual results
-- 5 backend Jest/Supertest integration tests passed on 2026-12-15.
-- Tests ran against local MongoDB `taskpilot_test`; no real application database was reset.
-- Automated test run and final pass status must be recorded after execution.
-- Frontend build currently succeeds as a production build.
-- Local MongoDB connection and externally hosted Atlas credentials are environment-dependent.
+## Latest local verification
+
+Verified on 2026-12-17:
+
+- `npm test`: **2 test suites passed; 16 tests passed**.
+- `npm --prefix client run lint -- --deny-warnings`: **passed with no warnings**.
+- `npm run build`: **passed** with Vite.
+
+These automated tests do not alter production Atlas records. Browser and responsive checks are separate from this automated suite.

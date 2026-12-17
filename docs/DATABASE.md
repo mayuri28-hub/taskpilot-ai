@@ -1,6 +1,8 @@
 # Database
 MongoDB and Mongoose provide persistence.
 
+The backend explicitly selects the `taskpilot_ai` database through Mongoose's `dbName` option, without modifying the MongoDB connection string.
+
 ## User
 `name`, lowercase unique `email`, bcrypt-hashed `password`, timestamps.
 
