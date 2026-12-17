@@ -27,6 +27,10 @@ When Gemini is configured, TaskPilot sends the task title and requests for descr
 
 No password, JWT, database credential, or Gemini API key is sent in a prompt. AI output is treated as untrusted text and is never executed. Suggestions are saved to the signed-in user's history with their task title, type, provider, and creation time. Generated subtasks remain suggestions until the user saves them to a task.
 
+## AI tools used during development
+
+GitHub Copilot in VS Code and ChatGPT were used as development aids for coding support, debugging, documentation and review. Their use is separate from the application's runtime AI providers: Mock AI uses local keyword rules and templates, while Gemini is an optional backend integration. The candidate should review the final work and describe their personal contributions and AI assistance accurately; this disclosure does not claim independent implementation.
+
 ## Usage
 
 1. Choose Description, Breakdown, or Productivity.
