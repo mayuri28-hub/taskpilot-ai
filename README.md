@@ -31,13 +31,13 @@ TaskPilot AI is a responsive MERN productivity application for planning and trac
 
 ## Screenshots
 
-The reviewed images below are actual captures of the deployed application. The authenticated views use a separate synthetic demo account and sample tasks; no personal account data or credentials are included.
+The images below are reviewed captures of the deployed application. The authenticated views use the existing synthetic demo account and sample tasks.
 
 | Dark mode | Mobile layout |
 | --- | --- |
 | ![TaskPilot AI dashboard in dark mode](docs/screenshots/dark-mode.png) | ![TaskPilot AI mobile responsive layout](docs/screenshots/mobile-responsive.png) |
 
-The route-by-route gallery requested for the landing page, login, dashboard, My Tasks, Kanban Board, AI Assistant, Analytics and Settings is not ready to publish: the available browser capture session produced clipped viewport images for those pages. They are excluded rather than presented as polished screenshots. Recapture those views at a readable viewport before treating this submission as complete.
+The requested 1440 × 900 route gallery is not yet complete. Automated capture reported the requested viewport dimensions but saved images rendered at a narrow responsive width, obscuring navigation and content. Those captures were discarded rather than committed. See [`docs/SCREENSHOT_CAPTURE.md`](docs/SCREENSHOT_CAPTURE.md) for verified manual capture steps and required filenames.
 
 ## Requirements
 
