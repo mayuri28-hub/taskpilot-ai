@@ -24,20 +24,59 @@ TaskPilot AI is a responsive MERN productivity application for planning and trac
 ## Technology stack
 
 - **Frontend:** React, Vite, React Router, Axios, Recharts, Lucide React
-- **Backend:** Node.js, Express, Mongoose, JWT, bcrypt
+- **Backend:** Node.js, Express, Mongoose, JWT, bcryptjs
 - **Database:** MongoDB Atlas or a local MongoDB instance
 - **AI:** Context-aware rule-based Mock AI by default; optional Google Gemini API
 - **Testing:** Jest, Supertest and `mongodb-memory-server`
 
 ## Screenshots
 
-The images below are reviewed captures of the deployed application. The authenticated views use the existing synthetic demo account and sample tasks.
+The gallery covers the public pages and authenticated application routes. Account details have been obscured in authenticated captures; the dark-mode and mobile screenshots are preserved.
 
-| Dark mode | Mobile layout |
-| --- | --- |
-| ![TaskPilot AI dashboard in dark mode](docs/screenshots/dark-mode.png) | ![TaskPilot AI mobile responsive layout](docs/screenshots/mobile-responsive.png) |
+<table>
+  <tr>
+    <th>Landing page</th>
+    <th>Sign in</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/landing%20page.png" alt="TaskPilot AI landing page" width="500" /></td>
+    <td><img src="docs/screenshots/loginpage.png" alt="TaskPilot AI sign-in page" width="500" /></td>
+  </tr>
+  <tr>
+    <th>Dashboard</th>
+    <th>My Tasks</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/dashboard.png" alt="TaskPilot AI dashboard" width="500" /></td>
+    <td><img src="docs/screenshots/mytask.png" alt="TaskPilot AI task list" width="500" /></td>
+  </tr>
+  <tr>
+    <th>Kanban Board</th>
+    <th>AI Assistant</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/kanbanboard.png" alt="TaskPilot AI Kanban board" width="500" /></td>
+    <td><img src="docs/screenshots/ai%20assistant.png" alt="TaskPilot AI assistant with Mock AI history" width="500" /></td>
+  </tr>
+  <tr>
+    <th>Analytics</th>
+    <th>Settings</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/analytics.png" alt="TaskPilot AI analytics" width="500" /></td>
+    <td><img src="docs/screenshots/settings.png" alt="TaskPilot AI settings" width="500" /></td>
+  </tr>
+  <tr>
+    <th>Dark mode</th>
+    <th>Mobile responsive</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/dark-mode.png" alt="TaskPilot AI dashboard in dark mode" width="220" /></td>
+    <td><img src="docs/screenshots/mobile-responsive.png" alt="TaskPilot AI dashboard on a mobile viewport" width="160" /></td>
+  </tr>
+</table>
 
-The requested 1440 × 900 route gallery is not yet complete. Automated capture reported the requested viewport dimensions but saved images rendered at a narrow responsive width, obscuring navigation and content. Those captures were discarded rather than committed. See [`docs/SCREENSHOT_CAPTURE.md`](docs/SCREENSHOT_CAPTURE.md) for verified manual capture steps and required filenames.
+The route captures for Dashboard, My Tasks, Kanban Board and Analytics show their empty states. The preserved dark-mode and mobile captures show sample task data. See [`docs/SCREENSHOT_CAPTURE.md`](docs/SCREENSHOT_CAPTURE.md) for the reviewed inventory.
 
 ## Requirements
 
@@ -50,13 +89,18 @@ From the repository root:
 
 ```bash
 npm install
-npm install --prefix server
-npm install --prefix client
+npm --prefix server install
+npm --prefix client install
 ```
 
-Copy the safe templates and configure the environment variables below:
+Copy the safe templates, then edit `server/.env` with a MongoDB connection string and a unique JWT secret. Keep real credentials out of source control.
 
 ```bash
+# Windows PowerShell
+Copy-Item server/.env.example server/.env
+Copy-Item client/.env.example client/.env
+
+# macOS / Linux
 cp server/.env.example server/.env
 cp client/.env.example client/.env
 ```
@@ -139,9 +183,9 @@ npm --prefix client run lint -- --deny-warnings
 npm run build
 ```
 
-Backend tests use an isolated in-memory `taskpilot_test` database and do not connect to or clear the Atlas application database. The latest local automated verification on **2026-12-17** passed **16 backend tests**, strict frontend lint with no warnings, and the Vite production build. These checks are distinct from manual checks against the deployed application.
+Backend tests use an isolated in-memory `taskpilot_test` database and do not connect to or clear the Atlas application database. Local automated verification on **2026-12-22** passed: **16 backend tests** across 2 suites, strict frontend lint with no warnings, and the Vite production build (2,911 modules transformed). These checks are distinct from manual checks against the deployed application.
 
-Manual production verification on **2026-12-17** confirmed the frontend and backend health URLs returned HTTP 200. An isolated synthetic account was used to create five sample tasks through the deployed backend (each create returned HTTP 201), load dashboard data, and generate a task description with the displayed provider set to **Mock AI Mode**. The production dashboard, task list, Kanban, AI Assistant, analytics, settings, dark theme and mobile layout were inspected. These are manual smoke checks, not a claim that the automated test suite runs against production.
+Live availability checks on **2026-12-22** confirmed the frontend returned HTTP 200 and the backend `/api/health` endpoint returned HTTP 200 with status `ok`. The broader manual production smoke check on **2026-12-17** used an isolated synthetic account to create five sample tasks (each returned HTTP 201), load dashboard data, and generate a task description with the provider shown as **Mock AI Mode**. The production dashboard, task list, Kanban, AI Assistant, analytics, settings, dark theme and mobile layout were inspected. These are manual smoke checks, not a claim that the automated test suite runs against production.
 
 For details and the recorded verification scope, see [`docs/TESTING.md`](docs/TESTING.md).
 

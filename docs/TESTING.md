@@ -21,7 +21,7 @@ npm run build
 
 ## Latest local verification
 
-Verified on 2026-12-17 (rerun during final submission preparation):
+Verified on 2026-12-22:
 
 - `npm test`: **2 test suites passed; 16 tests passed**.
 - `npm --prefix client run lint -- --deny-warnings`: **passed with no warnings**.
